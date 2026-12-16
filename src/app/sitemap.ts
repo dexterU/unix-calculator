@@ -1,24 +1,14 @@
 import { MetadataRoute } from 'next'
+import { getCuratedConvertTimestamps } from '@/lib/curated-convert-timestamps'
 import { getAllPublishedSlugs } from '@/lib/supabase/blog'
 
 const BASE = 'https://www.unixcalculator.com'
 
+export const revalidate = 604800
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
-  const popularTimestamps = [
-    '0',
-    '946684800',
-    '2147483647',
-    '1000000000',
-    '1500000000',
-    '1700000000',
-    '1750000000',
-    '1764581115',
-    '1733529600',
-    '1704067200',
-    '1735689600',
-    '1767225600',
-  ]
+  const popularTimestamps = getCuratedConvertTimestamps()
   const tools = [
     'timestamp-debugger',
     'timestamp-converter',
