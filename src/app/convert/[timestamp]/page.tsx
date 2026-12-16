@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getCuratedConvertTimestamps } from '@/lib/curated-convert-timestamps'
 import { TimestampConvertPageClient } from './TimestampConvertPageClient'
+
+export const revalidate = 604800
+export const dynamicParams = false
 
 interface Props {
   params: { timestamp: string }
@@ -67,24 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  const popular = [
-    '0',
-    '946684800',
-    '2147483647',
-    '1000000000',
-    '1500000000',
-    '1700000000',
-    '1750000000',
-    '1764581115',
-    '1733529600',
-    '1704067200',
-    '1735689600',
-    '1767225600',
-    '1764581115000',
-    '1733529600000',
-    '1704067200000',
-  ]
-  return popular.map((ts) => ({ timestamp: ts }))
+  return getCuratedConvertTimestamps().map((timestamp) => ({ timestamp }))
 }
 
 export default function ConvertPage({ params }: Props) {

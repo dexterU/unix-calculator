@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Providers from '@/components/Providers'
 
+/** Default ISR for static pages — limits Vercel ISR write volume. */
+export const revalidate = 604800
+
 export const metadata: Metadata = {
   title: {
     default: 'Unix Calculator — Timestamp Converter & Developer Tools',
